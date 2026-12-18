@@ -5,3 +5,8 @@ Coursework project
 **Python libraries:**
 `PySide6`
 `Tensorflow`
+`Pillow`
+`numpy`
+
+## Tests
+`pytest`

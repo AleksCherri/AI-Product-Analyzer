@@ -1,0 +1,9 @@
+inyaz3.py
+*.kate-swp
+#models/*
+__pycache__
+tests
+.pytest_cache
+
+# do not forget to delete it
+.codegraph
