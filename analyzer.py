@@ -6,7 +6,7 @@ import numpy as np
 from tensorflow.keras.models import load_model
 
 MODELS_FOLDER = Path(__file__).resolve().parent / 'models'
-MODEL_NAME    = 'apple_fresh_rotten.keras'  # default model
+MODEL_NAME = 'apple_fresh_rotten.keras'
 MODEL_EXTENSIONS = ('.keras', '.h5')
 
 
@@ -68,7 +68,7 @@ class Analyzer(QObject):
         self.changed.emit()
 
     def _classify(self, t_min, t_max, prob):
-        """Three-class verdict: fresh / manual review / rotten."""
+        # Три возможных вердикта: свежее / ручной контроль / испорчено.
         if prob < t_min:
             return 'fresh'
         if prob > t_max:

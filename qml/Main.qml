@@ -26,8 +26,8 @@ ApplicationWindow {
                        1.0)
     }
 
-    // Green = fresh, yellow = manual review, red = rotten.
-    // The color changes smoothly as the probability approaches the thresholds.
+    // Цвет рамки меняется плавно от зелёного (свежее) через жёлтый
+    // (ручной контроль) к красному (испорчено) по мере роста вероятности.
     readonly property color frameColor: {
         if (analyzer.verdict === "-")
             return neutralColor
@@ -85,7 +85,6 @@ ApplicationWindow {
         anchors.margins: 12
         spacing: 10
 
-        // Model selector
         RowLayout {
             Layout.fillWidth: true
             Label {
@@ -101,8 +100,6 @@ ApplicationWindow {
             }
         }
 
-        // Colorful frame around the image. Its color reflects the model's confidence:
-        // green = fresh, yellow = manual review, red = rotten.
         Rectangle {
             id: imageFrame
             Layout.fillWidth: true
@@ -148,7 +145,7 @@ ApplicationWindow {
             }
         }
 
-        // Minimum threshold (fresh below it)
+        // Нижний порог: ниже него продукт считается свежим.
         RowLayout {
             Layout.fillWidth: true
 
@@ -202,7 +199,7 @@ ApplicationWindow {
             }
         }
 
-        // Maximum threshold (rotten above it)
+        // Верхний порог: выше него продукт считается испорченным.
         RowLayout {
             Layout.fillWidth: true
 
@@ -256,7 +253,7 @@ ApplicationWindow {
             }
         }
 
-        // Verdict label with color formatting
+        // Итоговый вердикт с цветовой индикацией.
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: verdictLabel.implicitHeight + 20

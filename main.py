@@ -9,8 +9,6 @@ from analyzer import Analyzer
 
 
 if __name__ == '__main__':
-    # Qt.labs.platform.FileDialog needs QApplication (Qt Widgets) on Linux
-    # to use the native file dialog implementation.
     app = QApplication(sys.argv)
     engine = QQmlApplicationEngine()
 
@@ -21,7 +19,6 @@ if __name__ == '__main__':
     engine.load(QUrl.fromLocalFile(str(qml_file)))
 
     exit_code = app.exec()
-    # Destroy the QML tree before the Analyzer object so bindings are not
-    # evaluated against a null context property during shutdown.
+
     del engine
     sys.exit(exit_code)
